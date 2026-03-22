@@ -10,12 +10,32 @@ import RealityKit
 import RealityKitContent
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Model3D(named: "Scene", bundle: realityKitContentBundle)
-                .padding(.bottom, 50)
+    @Environment(\.openImmersiveSpace) private var openImmersiveSpace
+    @State private var openingImmersiveSpace = false
 
-            Text("Hello, world!")
+    var body: some View {
+        VStack(spacing: 20) {
+            Model3D(named: "Scene", bundle: realityKitContentBundle)
+                .frame(height: 300)
+                .padding(.bottom, 20)
+
+            Text("Magnetic Field Arrow")
+                .font(.largeTitle)
+
+            Text("Open the immersive space and control the 3D arrow with your hand.")
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal)
+
+            Button(openingImmersiveSpace ? "Opening..." : "Start Hand Control") {
+                Task {
+                    openingImmersiveSpace = true
+                    _ = await openImmersiveSpace(id: "ArrowSpace")
+                    openingImmersiveSpace = false
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(openingImmersiveSpace)
         }
         .padding()
     }
