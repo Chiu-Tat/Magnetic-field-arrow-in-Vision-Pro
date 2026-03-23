@@ -7,7 +7,7 @@ struct ContentView: View {
     var body: some View {
         VStack(spacing: 16) {
             Text("Arrow Hand Control")
-                .font(.largeTitle)
+                .font(.largeTitle)	
 
             Button(opening ? "Opening..." : "Start") {
                 Task {
